@@ -443,7 +443,9 @@ const nextConfig = {
   }
   ,
   experimental: {
-    // cpus: 1,
+    // Amplify Gen3 构建 EMFILE（文件句柄上限 1024）：降并发避免 too many open files
+    cpus: 1,
+    workerThreads: false,
     scrollRestoration: true,
     // 性能优化实验性功能
     optimizePackageImports: ['@heroicons/react', 'lodash']
