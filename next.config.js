@@ -194,6 +194,7 @@ function getOutput() {
 }
 
 const nextConfig = {
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true
   },

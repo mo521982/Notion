@@ -126,6 +126,11 @@ export const normalizeHtmlArtifactHeight = value => {
 }
 
 const getConfiguredHeight = (block, isHtmlArtifact) => {
+  const source =
+    block?.format?.display_source || block?.properties?.source?.[0]?.[0]
+  // EA signal leaderboard needs a tall frame so all four boards are readable
+  if (typeof source === 'string' && source.includes('ea.2xinhui.com/rank.php'))
+    return 1800
   const height = Number(block?.format?.block_height)
   if (Number.isFinite(height) && height > 0) return height
   return isHtmlArtifact ? 640 : 480

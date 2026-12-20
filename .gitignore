@@ -71,3 +71,11 @@ webpack-internal:/
 
 # Local Cloudflare Worker route configuration
 /cloudflare/notion-image-proxy/wrangler.toml
+
+# xinhui-blog private repo: keep clone lean for Amplify builds
+/docs/
+/out-demo-*/
+*.bak-*
+.env*
+!.env.example
+!.env.docs.example
