@@ -24,7 +24,7 @@ const CONFIG = {
 
   // 首页顶部通知条滚动内容，如不需要可以留空 []
   HEO_NOTICE_BAR: [
-    { title: '欢迎来到我的博客', url: 'https://www.2xinhui.com' },
+    { title: '欢迎来到我的博客', url: '/tag/必选精看' },
     { title: '关于博主Xinhui', url: 'https://www.2xinhui.com/about' }
   ],
 
@@ -39,7 +39,7 @@ const CONFIG = {
   HEO_HERO_TITLE_3: '2xinhui.com',
   HEO_HERO_TITLE_4: '虚拟资产=现实资产的方法',
   HEO_HERO_TITLE_5: '联系Xinhui轻松定制服务',
-  HEO_HERO_TITLE_LINK: 'https://www.2xinhui.com',
+  HEO_HERO_TITLE_LINK: 'https://t.me/xinhui_2',
   // 英雄区遮罩文字
   HEO_HERO_COVER_TITLE: '随便逛逛',
 

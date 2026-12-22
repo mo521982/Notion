@@ -93,9 +93,11 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
 
           {/* 摘要 */}
           {(!showPreview || showSummary) && (
-            <main className='line-clamp-2 replace text-gray-700  dark:text-gray-300 text-sm font-light leading-tight'>
-              {post.summary}
-            </main>
+            <SmartLink href={post.href} passHref>
+              <main className='line-clamp-2 replace text-gray-700  dark:text-gray-300 text-sm font-light leading-tight cursor-pointer'>
+                {post.summary}
+              </main>
+            </SmartLink>
           )}
 
           <div className='md:flex-nowrap flex-wrap md:justify-start inline-block'>
