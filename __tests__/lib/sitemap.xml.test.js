@@ -42,8 +42,8 @@ describe('generateSitemapXml', () => {
     expect(writeSpy).toHaveBeenCalledTimes(2)
 
     const xml = writeSpy.mock.calls[0][1]
-    expect(xml).toContain('<loc>https://example.com/hello-world</loc>')
-    expect(xml).toContain('<loc>https://example.com/internal/page</loc>')
+    expect(xml).toContain('<loc>https://example.com/hello-world/</loc>')
+    expect(xml).toContain('<loc>https://example.com/internal/page/</loc>')
     expect(xml).not.toContain('<loc>https://external.com/landing</loc>')
     expect(xml).not.toContain('https://example.com/https://external.com/landing')
     expect(xml).not.toContain('Invalid Date')

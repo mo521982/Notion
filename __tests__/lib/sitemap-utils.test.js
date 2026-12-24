@@ -50,7 +50,7 @@ describe('sitemap-utils', () => {
           baseUrl,
           locale: 'zh'
         })
-      ).toBe('https://example.com/zh')
+      ).toBe('https://example.com/zh/')
     })
 
     it('builds URL for relative slug', () => {
@@ -60,7 +60,7 @@ describe('sitemap-utils', () => {
           locale: 'zh',
           slug: '/post/hello'
         })
-      ).toBe('https://example.com/zh/post/hello')
+      ).toBe('https://example.com/zh/post/hello/')
     })
 
     it('returns null for external absolute URL', () => {
@@ -78,7 +78,7 @@ describe('sitemap-utils', () => {
           baseUrl,
           slug: 'https://example.com/path/to/page'
         })
-      ).toBe('https://example.com/path/to/page')
+      ).toBe('https://example.com/path/to/page/')
     })
 
     it('returns null for invalid absolute URL', () => {
@@ -96,12 +96,12 @@ describe('sitemap-utils', () => {
 
     it('builds a site URL with exactly one slash', () => {
       expect(createSiteUrl(`${baseUrl}/`, '/post/hello')).toBe(
-        'https://example.com/post/hello'
+        'https://example.com/post/hello/'
       )
     })
 
     it('returns the normalized site URL when slug is empty', () => {
-      expect(createSiteUrl(`${baseUrl}/`, '')).toBe('https://example.com')
+      expect(createSiteUrl(`${baseUrl}/`, '')).toBe('https://example.com/')
     })
 
     it('returns null for anchor-only slugs', () => {
@@ -110,12 +110,30 @@ describe('sitemap-utils', () => {
 
     it('keeps same-host absolute URLs', () => {
       expect(createSiteUrl(baseUrl, 'https://example.com/about')).toBe(
-        'https://example.com/about'
+        'https://example.com/about/'
       )
     })
 
     it('drops cross-host absolute URLs', () => {
       expect(createSiteUrl(baseUrl, 'https://external.com/about')).toBeNull()
+    })
+
+    it('encodes spaces and non-ascii slug segments', () => {
+      expect(createSiteUrl(baseUrl, 'article/Trading 212')).toBe(
+        'https://example.com/article/Trading%20212/'
+      )
+      expect(createSiteUrl(baseUrl, 'article/实用工具')).toBe(
+        'https://example.com/article/%E5%AE%9E%E7%94%A8%E5%B7%A5%E5%85%B7/'
+      )
+    })
+
+    it('does not add trailing slash to file paths', () => {
+      expect(createSiteUrl(baseUrl, 'rss/feed.xml')).toBe(
+        'https://example.com/rss/feed.xml'
+      )
+      expect(createSiteUrl(baseUrl, '/bg_image.jpg')).toBe(
+        'https://example.com/bg_image.jpg'
+      )
     })
   })
 
